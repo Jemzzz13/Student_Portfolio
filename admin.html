@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Portfolio Admin | Jemir Ambojia</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+  <main class="admin-shell">
+    <header class="admin-header">
+      <div>
+        <a class="admin-back" href="/">← View portfolio</a>
+        <h1>Portfolio editor</h1>
+        <p>Update your personal details, profile photo, projects, and certificates. Changes are shared with visitors.</p>
+      </div>
+      <form method="post" action="/admin/logout">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="admin-button admin-button--quiet" type="submit">Log out</button>
+      </form>
+    </header>
+
+    <form id="contentForm" class="admin-content" novalidate>
+      <section class="admin-panel">
+        <h2>Profile and About Me</h2>
+        <div class="admin-fields">
+          <label>Name <input name="name" maxlength="80" required></label>
+          <label>Home page tagline <textarea name="tagline" rows="2" maxlength="180" required></textarea></label>
+          <label>About Me <textarea name="about" rows="4" maxlength="700" required></textarea></label>
+          <label>Technical interests <textarea name="interests" rows="2" maxlength="240" required></textarea></label>
+          <label>Email <input name="email" type="email" maxlength="254" required></label>
+          <label>LinkedIn URL <input name="linkedin" type="url" maxlength="300" required></label>
+          <label>GitHub URL <input name="github" type="url" maxlength="300" required></label>
+        </div>
+        <div id="profileUploadContainer"></div>
+      </section>
+
+      <section class="admin-panel">
+        <div class="admin-section-heading">
+          <div><h2>Projects</h2><p>Edit, add, remove, and upload project images.</p></div>
+          <button class="admin-button" id="addProject" type="button" disabled>+ Add project</button>
+        </div>
+        <div class="admin-records" id="projectRecords"></div>
+      </section>
+
+      <section class="admin-panel">
+        <div class="admin-section-heading">
+          <div><h2>Certificates and Achievements</h2><p>Edit details and upload certificate images.</p></div>
+          <button class="admin-button" id="addAchievement" type="button" disabled>+ Add achievement</button>
+        </div>
+        <div class="admin-records" id="achievementRecords"></div>
+      </section>
+
+      <div class="admin-savebar">
+        <p id="saveMessage" role="status" aria-live="polite">Loading portfolio…</p>
+        <button class="btn btn--solid" id="saveContent" type="submit" disabled>Save changes</button>
+      </div>
+    </form>
+
+    <dialog class="project-dialog" id="projectDialog" aria-labelledby="projectDialogTitle">
+      <form class="project-dialog__form" id="projectDialogForm">
+        <div class="project-dialog__heading">
+          <div>
+            <p class="project-dialog__eyebrow">Portfolio project</p>
+            <h2 id="projectDialogTitle">Add a project</h2>
+            <p>Enter the details to add a new project to your portfolio.</p>
+          </div>
+          <button class="project-dialog__close" id="closeProjectDialog" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <div class="project-dialog__fields">
+          <label>Project title <input name="title" maxlength="100" required></label>
+          <label>Project type <input name="category" maxlength="60" required></label>
+          <label class="project-dialog__wide">Short description <textarea name="summary" maxlength="200" rows="2" required></textarea></label>
+          <label class="project-dialog__wide">Purpose <textarea name="purpose" maxlength="300" rows="2" required></textarea></label>
+          <label>Tools used <input name="tools" maxlength="120" required></label>
+          <label class="project-dialog__wide">My contribution <textarea name="contribution" maxlength="300" rows="2" required></textarea></label>
+        </div>
+        <div class="project-dialog__actions">
+          <button class="admin-button admin-button--quiet" id="cancelProjectDialog" type="button">Cancel</button>
+          <button class="btn btn--solid" type="submit">Add to portfolio</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+  <script src="js/template-fallback.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>
