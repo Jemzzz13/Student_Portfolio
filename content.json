@@ -1,0 +1,56 @@
+{
+  "profile": {
+    "name": "Jemir Ambojia",
+    "tagline": "BSIT student who turns ideas into clean, useful digital experiences",
+    "about": "I'm an IT student passionate about building practical, user-centered solutions. I enjoy learning new technologies, solving problems, and turning ideas into meaningful digital experiences.",
+    "interests": "web design, UI/UX basics, database design and software development.",
+    "email": "jemambojia15@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/YOUR-LINKEDIN",
+    "github": "https://github.com/YOUR-USERNAME",
+    "photo": "/assets/profile.jpg"
+  },
+  "projects": [
+    {
+      "id": "project-campus",
+      "title": "Campus Event Finder",
+      "category": "Mobile App (Proposed)",
+      "summary": "A proposed mobile app concept to discover school events.",
+      "purpose": "Help students find and keep track of campus events in one place.",
+      "tools": "Figma, Canva",
+      "contribution": "Designed the app screens and user flow.",
+      "image": "/assets/projects/campus-event-finder.svg",
+      "demoUrl": "/demos/campus-event-finder/"
+    },
+    {
+      "id": "project-barangay",
+      "title": "Munting Ilog Barangay Portal",
+      "category": "Web System (Academic)",
+      "summary": "An academic web portal for Munting Ilog residents to request certificates and track status.",
+      "purpose": "Help Munting Ilog residents request barangay certificates online and follow request status.",
+      "tools": "HTML, CSS, SQL",
+      "contribution": "Built the interface and designed the request database.",
+      "image": "/assets/projects/barangay-services-portal.svg",
+      "demoUrl": "/demos/barangay-services-portal/"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "award",
+      "title": "[Dean's Lister / Academic Award]",
+      "description": "Recognized for academic excellence and dedication to learning.",
+      "image": ""
+    },
+    {
+      "id": "certificate",
+      "title": "Introduction to Python Programming",
+      "description": "Completed foundational coursework in Python scripting, logic, and basic problem-solving (2026).",
+      "image": ""
+    },
+    {
+      "id": "organization",
+      "title": "Member, Information Technology Society",
+      "description": "Active student member participating in campus tech seminars, workshops, and peer coding sessions (2025–2026).",
+      "image": ""
+    }
+  ]
+}
